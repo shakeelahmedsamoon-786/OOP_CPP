@@ -1,0 +1,6 @@
+int main() {
+    C c1(23, 'b', 23.9);
+    c1.print();
+
+    return 0;
+}
