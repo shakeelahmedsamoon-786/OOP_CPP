@@ -1,0 +1,70 @@
+#include <iostream>
+using namespace std;
+
+int myLength(const char* str) {
+    int len = 0;
+    while (str[len] != '\0') {
+        len++;
+    }
+    return len;
+}
+
+void myCopy(char* dest, const char* src) {
+    int i = 0;
+    while (src[i] != '\0') {
+        dest[i] = src[i];
+        i++;
+    }
+    dest[i] = '\0';
+}
+
+class A {
+    char* cptr;
+protected:
+    void print() {
+        cout << "cptr A = \"" << cptr << "\"" << endl;
+    }
+public:
+    A(const char* str) {
+        cptr = new char[myLength(str) + 1];
+        myCopy(cptr, str);
+    }
+    ~A() {
+        delete[] cptr;
+    }
+};
+
+class B {
+    char* cptr;
+protected:
+    void print() {
+        cout << "cptr B = \"" << cptr << "\"" << endl;
+    }
+public:
+    B(const char* str) {
+        cptr = new char[myLength(str) + 1];
+        myCopy(cptr, str);
+    }
+    ~B() {
+        delete[] cptr;
+    }
+};
+
+class C : public A, public B {
+    char* cptr;
+public:
+    C(const char* strA, const char* strB, const char* strC) : A(strA), B(strB) {
+        cptr = new char[myLength(strC) + 1];
+        myCopy(cptr, strC);
+    }
+
+    ~C() {
+        delete[] cptr;
+    }
+
+    void print() {
+        B::print();
+        A::print();
+        cout << "cptr C = \"" << cptr << "\"" << endl;
+    }
+};
